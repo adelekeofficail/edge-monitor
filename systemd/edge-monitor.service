@@ -1,0 +1,16 @@
+
+[Unit]
+Description=Edge Hardware Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/edge-monitor
+ExecStart=/usr/bin/python3 -m edge_monitor.monitor
+WorkingDirectory=/opt/edge-monitor
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
